@@ -101,6 +101,9 @@
   &quot;fromUser&quot;: false
 }</component>
   <component name="ProjectId" id="3M3xoxL4K9o1QUO5kUrKCef4YUz" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -224,7 +227,6 @@
       <method v="2" />
     </configuration>
     <list>
-      <item itemvalue="Python.Horlings - Week 1 - Casino de Gouden Driehoek" />
       <item itemvalue="Python.main" />
       <item itemvalue="Python.roulette" />
       <item itemvalue="Python.Horlings - Week 1 - Casino de Gouden Driehoek (2)" />
