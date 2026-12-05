@@ -1,6 +1,7 @@
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 
+from games.blackjack import play_blackjack
 from games.fruitmachine import play_fruitmachine
 from games.roulette import play_roulette
 
@@ -43,17 +44,22 @@ def check_age(birthdate):
         birthdate = birthdate.strip()
 
         try:
-            # Twee cijfers voor dag en maand, vier voor het jaar, twee streepjes.
+            # Dag en maand: twee cijfers. Jaar: vier cijfers. Twee streepjes.
             if len(birthdate) != 10:
                 raise ValueError
             age = calculate_age(birthdate)
         except ValueError:
-            print("Ongeldige datum. Gebruik dd-mm-jjjj, bijvoorbeeld 14-11-2000.")
+            print(
+                "Ongeldige datum. Gebruik dd-mm-jjjj, bijvoorbeeld 14-11-2000."
+            )
             birthdate = input("Wat is je geboortedatum? (dd-mm-jjjj) ")
             continue
 
         if age < 18:
-            print("Sorry, maar je bent nog niet oud genoeg. Kom terug als je 18 bent.")
+            print(
+                "Sorry, maar je bent nog niet oud genoeg. "
+                "Kom terug als je 18 bent."
+            )
             raise SystemExit
 
         return birthdate
@@ -147,7 +153,27 @@ def show_games_menu():
     print("-" * 40)
     print("1. Fruitmachine")
     print("2. Roulette")
+    print("3. Blackjack")
     print("0. Terug")
+
+
+def play_games(balance, salutation):
+    """Laat de speler een spel kiezen en geef het bijgewerkte saldo terug."""
+    while True:
+        show_games_menu()
+        show_balance(balance)
+        choice = input("Kies een spel: ").strip()
+
+        if choice == "1":
+            balance = play_fruitmachine(balance, salutation)
+        elif choice == "2":
+            balance = play_roulette(balance, salutation)
+        elif choice == "3":
+            balance = play_blackjack(balance)
+        elif choice == "0":
+            return balance
+        else:
+            print("Ongeldige keuze. Kies 0, 1, 2 of 3.")
 
 
 def show_balance(balance):
@@ -166,7 +192,7 @@ def show_account(name, birthdate, salutation):
 
 
 def main():
-    """Vraag de spelersgegevens en laat de speler de casino-menu's gebruiken."""
+    """Vraag de spelersgegevens en laat de speler de menu's gebruiken."""
     first_name = ask_name("Wat is je voornaam: ")
     last_name = ask_name("Wat is je achternaam: ")
     name = first_name + " " + last_name
@@ -191,20 +217,7 @@ def main():
         choice = input("Kies een optie: ").strip()
 
         if choice == "1":
-            while True:
-                show_games_menu()
-                show_balance(balance)
-                game_choice = input("Kies een spel: ").strip()
-
-                if game_choice == "1":
-                    balance = play_fruitmachine(balance, salutation)
-                elif game_choice == "2":
-                    balance = play_roulette(balance, salutation)
-                elif game_choice == "0":
-                    break
-                else:
-                    print("Ongeldige keuze. Kies 0, 1 of 2.")
-
+            balance = play_games(balance, salutation)
         elif choice == "2":
             show_balance(balance)
         elif choice == "3":
