@@ -6,7 +6,6 @@ from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-
 MIN_AGE = 18
 PROFILES_FILE = Path(__file__).with_name("players.json")
 players = {}
@@ -355,6 +354,18 @@ def update_current_balance(balance):
     players[current_player]["saldo"] = balance
 
 
+def save_current_balance(balance):
+    """Sla het saldo op en herstel het oude saldo bij een opslagfout."""
+    previous_balance = get_current_balance()
+    update_current_balance(balance)
+
+    try:
+        save_players()
+    except ProfileStorageError:
+        update_current_balance(previous_balance)
+        raise
+
+
 def get_current_salutation():
     """Geef de aanspreekvorm van de actieve speler terug."""
     profile = players[current_player]
@@ -432,8 +443,8 @@ def _decode_players(data):
                 f"Ongeldige geboortedatum voor {name}."
             ) from error
         if (
-            parsed_date.strftime("%d-%m-%Y") != birthdate
-            or parsed_date > date.today()
+                parsed_date.strftime("%d-%m-%Y") != birthdate
+                or parsed_date > date.today()
         ):
             raise ProfileStorageError(f"Ongeldige geboortedatum: {name}.")
         if profile["gender"] not in ("M", "V", "N"):
@@ -506,12 +517,12 @@ def save_players():
             data, ensure_ascii=False, indent=4, allow_nan=False
         )
         with NamedTemporaryFile(
-            mode="w",
-            encoding="utf-8",
-            dir=PROFILES_FILE.parent,
-            prefix=f".{PROFILES_FILE.name}.",
-            suffix=".tmp",
-            delete=False,
+                mode="w",
+                encoding="utf-8",
+                dir=PROFILES_FILE.parent,
+                prefix=f".{PROFILES_FILE.name}.",
+                suffix=".tmp",
+                delete=False,
         ) as temporary_file:
             temporary_path = Path(temporary_file.name)
             temporary_file.write(content + "\n")

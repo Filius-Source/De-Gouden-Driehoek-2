@@ -2,7 +2,7 @@ from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 
 
 def ask_for_bet(balance):
-    """Vraag een positieve inzet op centen die niet hoger is dan het saldo."""
+    """Vraag een positieve inzet op centen binnen het saldo."""
     while True:
         bet_input = input("Hoeveel wil je inzetten? € ")
         bet_input = bet_input.strip()
@@ -26,7 +26,9 @@ def ask_for_bet(balance):
         try:
             stake = stake.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
         except InvalidOperation:
-            print("Deze inzet kan niet worden verwerkt. Kies een lager bedrag.")
+            print(
+                "Deze inzet kan niet worden verwerkt. Kies een lager bedrag."
+            )
             continue
 
         if stake <= 0:

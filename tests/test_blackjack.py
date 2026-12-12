@@ -1,8 +1,8 @@
-"""Controleer de kaarten, spelregels, saldi en menukeuzes van blackjack."""
+"""Controleer kaarten, spelregels, saldi en menu's van blackjack."""
 
 import unittest
 from decimal import Decimal
-from unittest.mock import patch
+from unittest.mock import ANY, patch
 
 import main
 from games import blackjack
@@ -161,7 +161,7 @@ class RoundTests(unittest.TestCase):
 
 
 class MenuTests(unittest.TestCase):
-    """Alle spellen zijn bereikbaar en geven het saldo aan elkaar door."""
+    """Controleer spelkeuzes en updates van het actieve profiel."""
 
     @patch("builtins.print")
     def test_menu_shows_blackjack(self, print_mock):
@@ -170,17 +170,54 @@ class MenuTests(unittest.TestCase):
 
     @patch("builtins.print")
     @patch("builtins.input", side_effect=["1", "2", "3", "0"])
-    @patch("main.play_blackjack", return_value=Decimal("105"))
-    @patch("main.play_roulette", return_value=Decimal("100"))
-    @patch("main.play_fruitmachine", return_value=Decimal("90"))
+    @patch("main.play_blackjack")
+    @patch("main.play_roulette")
+    @patch("main.play_fruitmachine")
     def test_all_games_receive_and_return_balance(
         self, fruit_mock, roulette_mock, blackjack_mock, input_mock, print_mock
     ):
-        balance = main.play_games(Decimal("100"), "Sam")
-        fruit_mock.assert_called_once_with(Decimal("100"), "Sam")
-        roulette_mock.assert_called_once_with(Decimal("90"), "Sam")
-        blackjack_mock.assert_called_once_with(Decimal("100"))
-        self.assertEqual(balance, Decimal("105"))
+        balances = iter([Decimal("90"), Decimal("100"), Decimal("105")])
+
+        def finish_round(
+            balance, salutation="", on_round_end=None, player_name=None
+        ):
+            new_balance = next(balances)
+            on_round_end(new_balance)
+            return new_balance
+
+        for game_mock in (fruit_mock, roulette_mock, blackjack_mock):
+            game_mock.side_effect = finish_round
+
+        players = main.profiles.create_start_players()
+        players["Nora De Vries"]["saldo"] = Decimal("100")
+        with (
+            patch.object(main.profiles, "players", players),
+            patch.object(main.profiles, "current_player", "Nora De Vries"),
+            patch.object(main.profiles, "save_players"),
+        ):
+            main.play_games()
+            self.assertEqual(
+                main.profiles.get_current_balance(), Decimal("105")
+            )
+            self.assertEqual(
+                main.profiles.get_played_games(),
+                {"fruitmachine": 1, "roulette": 1, "blackjack": 1},
+            )
+            self.assertEqual(
+                players["Milan Jansen"]["saldo"], Decimal("100.00")
+            )
+
+        fruit_mock.assert_called_once_with(
+            Decimal("100"), "mevrouw Nora De Vries", on_round_end=ANY,
+            player_name="Nora De Vries",
+        )
+        roulette_mock.assert_called_once_with(
+            Decimal("90"), "mevrouw Nora De Vries", on_round_end=ANY,
+            player_name="Nora De Vries",
+        )
+        blackjack_mock.assert_called_once_with(
+            Decimal("100"), on_round_end=ANY, player_name="Nora De Vries"
+        )
 
 
 if __name__ == "__main__":

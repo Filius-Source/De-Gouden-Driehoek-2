@@ -1,3 +1,5 @@
+"""Speel fruitmachine en meld afgeronde rondes aan het spellenmenu."""
+
 import random
 from decimal import Decimal
 
@@ -5,7 +7,7 @@ from games.inzet import ask_for_bet
 
 
 def determine_rolls(round_number):
-    """Toon het rondenummer en kies voor elke rol een willekeurig symbool."""
+    """Toon het rondenummer en kies drie willekeurige symbolen."""
     print(f"Ronde {round_number}")
     symbols = ("kers", "citroen", "ster")
     rol1 = random.choice(symbols)
@@ -15,7 +17,7 @@ def determine_rolls(round_number):
 
 
 def determine_payout(rol1, rol2, rol3, inzet):
-    """Geef drie keer de inzet, de inzet of nul terug voor de drie rollen."""
+    """Geef de uitbetaling voor de drie symbolen terug."""
     if rol1 == rol2 and rol2 == rol3:
         return inzet * 3
     elif rol1 == rol2 or rol1 == rol3 or rol2 == rol3:
@@ -24,13 +26,20 @@ def determine_payout(rol1, rol2, rol3, inzet):
         return Decimal("0.00")
 
 
-def play_fruitmachine(balance, salutation=""):
-    """Speel rondes tot stoppen of een leeg saldo en geef het saldo terug."""
+def play_fruitmachine(
+    balance, salutation="", on_round_end=None, player_name=None
+):
+    """Speel tot stoppen of een leeg saldo en geef het saldo terug.
+
+    Roep de eventuele callback aan met het saldo na elke ronde.
+    """
     round_number = 1
 
     while True:
         print("\nCasino de Gouden Driehoek - fruitmachine")
         print("-" * 40)
+        if player_name is not None:
+            print(f"Ingelogd als: {player_name}")
         if salutation:
             print(f"Welkom bij de fruitmachine, {salutation}!")
         print(f"Huidig saldo: € {balance:.2f}")
@@ -39,7 +48,9 @@ def play_fruitmachine(balance, salutation=""):
             print("Je speelsaldo is op.")
             return balance
 
-        choice = input("Druk op enter om te spelen of typ stop om terug te gaan: ")
+        choice = input(
+            "Druk op enter om te spelen of typ stop om terug te gaan: "
+        )
         choice = choice.strip().lower()
 
         if choice == "stop":
@@ -60,9 +71,14 @@ def play_fruitmachine(balance, salutation=""):
             if rol1 == rol2 and rol2 == rol3:
                 print(f"Drie dezelfde! Je krijgt € {payout:.2f} terug.")
             else:
-                print(f"Twee dezelfde! Je krijgt je inzet van € {payout:.2f} terug.")
+                print(
+                    "Twee dezelfde! Je krijgt je inzet van "
+                    f"€ {payout:.2f} terug."
+                )
         else:
             print(f"Geen match. Je verliest € {stake:.2f}.")
 
+        if on_round_end is not None:
+            on_round_end(balance)
         print(f"Nieuw saldo: € {balance:.2f}")
         round_number = round_number + 1

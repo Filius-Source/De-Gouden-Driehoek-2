@@ -1,3 +1,5 @@
+"""Speel blackjack en meld afgeronde rondes aan het spellenmenu."""
+
 import random
 from decimal import Decimal, ROUND_HALF_UP
 
@@ -16,7 +18,7 @@ def create_deck():
 
 
 def draw_card(deck, hand):
-    """Verplaats een kaart van het deck naar de hand en geef de kaart terug."""
+    """Verplaats een kaart naar de hand en geef de kaart terug."""
     card = deck.pop()
     hand.append(card)
     return card
@@ -82,7 +84,7 @@ def play_dealer_turn(deck, hand):
 
 
 def determine_payout(player_value, dealer_value, bet):
-    """Geef het bedrag terug dat de speler volgens de opdracht ontvangt."""
+    """Bereken de uitbetaling volgens de opdracht."""
     if player_value > 21:
         print("Je hebt meer dan 21. De dealer wint.")
         return Decimal("0.00")
@@ -101,10 +103,15 @@ def determine_payout(player_value, dealer_value, bet):
     return Decimal("0.00")
 
 
-def play_blackjack(balance):
-    """Speel een ronde blackjack en geef het nieuwe saldo terug."""
+def play_blackjack(balance, on_round_end=None, player_name=None):
+    """Speel blackjack en geef na afloop het bijgewerkte saldo terug.
+
+    Roep een eventuele callback aan met het saldo na de gespeelde ronde.
+    """
     print("\nCasino de Gouden Driehoek - blackjack")
     print("-" * 40)
+    if player_name is not None:
+        print(f"Ingelogd als: {player_name}")
     print(f"Huidig saldo: € {balance:.2f}")
     if balance <= 0:
         print("Je speelsaldo is op.")
@@ -138,6 +145,8 @@ def play_blackjack(balance):
     print(f"Dealer totaal: {dealer_value}")
     payout = determine_payout(player_value, dealer_value, bet)
     balance += payout
+    if on_round_end is not None:
+        on_round_end(balance)
     print(f"Je krijgt € {payout:.2f} terug.")
     print(f"Nieuw saldo: € {balance:.2f}")
     return balance

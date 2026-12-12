@@ -1,3 +1,5 @@
+"""Speel roulette en meld iedere afgeronde ronde aan het spellenmenu."""
+
 from games.inzet import ask_for_bet
 
 
@@ -11,7 +13,7 @@ def show_roulette_options():
 
 
 def determine_result(spin):
-    """Geef de kleur en even/oneven terug volgens de bestaande spelregels."""
+    """Bepaal kleur en even/oneven volgens de bestaande regels."""
     odd_even = "oneven"
     if spin % 2 == 0:
         odd_even = "even"
@@ -27,7 +29,7 @@ def determine_result(spin):
 
 
 def determine_win(choice, color, odd_even):
-    """Geef True terug als de gekozen kleur of even/oneven overeenkomt."""
+    """Controleer of de gekozen kleur of even/oneven overeenkomt."""
     if choice == "1" and color == "rood":
         return True
     elif choice == "2" and color == "zwart":
@@ -40,8 +42,13 @@ def determine_win(choice, color, odd_even):
         return False
 
 
-def play_roulette(balance, salutation=""):
-    """Speel roulette met het ontvangen saldo en geef het nieuwe saldo terug."""
+def play_roulette(
+    balance, salutation="", on_round_end=None, player_name=None
+):
+    """Speel roulette en geef bij stoppen het bijgewerkte saldo terug.
+
+    Roep de eventuele callback aan met het saldo na elke ronde.
+    """
     if salutation:
         print(f"\nWelkom bij roulette, {salutation}!")
     round_number = 1
@@ -57,6 +64,8 @@ def play_roulette(balance, salutation=""):
 
         print("\nCasino de Gouden Driehoek - roulette")
         print("-" * 40)
+        if player_name is not None:
+            print(f"Ingelogd als: {player_name}")
         print(f"Huidig saldo: € {balance:.2f}")
         show_roulette_options()
         choice = input("Kies een optie (0 t/m 4): ").strip()
@@ -82,6 +91,8 @@ def play_roulette(balance, salutation=""):
         else:
             print(f"Verloren. Je verliest je inzet van € {stake:.2f}.")
 
+        if on_round_end is not None:
+            on_round_end(balance)
         print(f"Nieuw saldo: € {balance:.2f}")
 
     print(f"Je verlaat roulette met € {balance:.2f}.")
