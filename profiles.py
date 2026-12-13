@@ -129,23 +129,39 @@ def ask_password():
 
 
 def verify_password(name):
-    """Controleer het wachtwoord of stel het na een datumcheck in."""
+    """Controleer toegang; geef None terug als de speler annuleert."""
     profile = players[name]
     stored_password = profile.get("wachtwoord")
     if not stored_password or not stored_password.strip():
         print("Dit account heeft nog geen wachtwoord.")
-        birthdate = input("Bevestig je geboortedatum (dd-mm-jjjj): ").strip()
+        birthdate = input(
+            "Bevestig je geboortedatum (dd-mm-jjjj, 0 = annuleren): "
+        ).strip()
+        if birthdate == "0":
+            print("Aanmelden geannuleerd.")
+            return None
         if birthdate != profile["geboortedatum"]:
             print("De geboortedatum komt niet overeen met het profiel.")
             return False
+        had_password = "wachtwoord" in profile
         profile["wachtwoord"] = ask_password()
-        save_players()
+        try:
+            save_players()
+        except ProfileStorageError:
+            if had_password:
+                profile["wachtwoord"] = stored_password
+            else:
+                del profile["wachtwoord"]
+            raise
         print("Je wachtwoord is opgeslagen.")
         return True
 
-    password = input(f"Wachtwoord voor {name}: ")
+    password = input(f"Wachtwoord voor {name} (0 = annuleren): ")
     if password == stored_password:
         return True
+    if password == "0":
+        print("Aanmelden geannuleerd.")
+        return None
     print("Onjuist wachtwoord. Het account is niet geopend.")
     return False
 
@@ -222,8 +238,12 @@ def create_account(total_cost, name=None):
     password = ask_password()
     balance = calculate_balance(startbudget, total_cost)
     players[name] = create_profile(name, birthdate, gender, balance, password)
+    try:
+        save_players()
+    except ProfileStorageError:
+        del players[name]
+        raise
     current_player = name
-    save_players()
     salutation = determine_salutation(name, gender)
     show_welcome_message(startbudget, balance, salutation)
     return True
@@ -245,11 +265,16 @@ def initialize_player(total_cost):
         print(f"Er bestaat nog geen account voor {requested_name}.")
         return create_account(total_cost, requested_name)
 
-    while not verify_password(name):
+    while True:
+        verified = verify_password(name)
+        if verified is None:
+            return False
+        if verified:
+            break
         print("De controle is niet geslaagd. Probeer opnieuw.")
 
-    current_player = name
     save_players()
+    current_player = name
     print("\nCasino de Gouden Driehoek")
     print("-" * 40)
     print(f"Welkom terug, {get_current_salutation()}!")
@@ -322,8 +347,14 @@ def remove_account(total_cost):
         print("Het laatste account mag niet verwijderd worden.")
         return False
 
+    previous_players = players.copy()
     del players[name]
-    save_players()
+    try:
+        save_players()
+    except ProfileStorageError:
+        players.clear()
+        players.update(previous_players)
+        raise
     print(f"Account {name} is verwijderd.")
     if name == current_player:
         current_player = None
@@ -387,10 +418,19 @@ def register_played_game(game_name):
 
 
 def record_game_result(game_name, balance):
-    """Bewaar na een gespeelde ronde het saldo en de speltelling."""
+    """Bewaar saldo en speltelling samen; herstel ze bij een opslagfout."""
+    previous_balance = get_current_balance()
+    previous_played_games = get_played_games()
     update_current_balance(balance)
     register_played_game(game_name)
-    save_players()
+    try:
+        save_players()
+    except ProfileStorageError:
+        update_current_balance(previous_balance)
+        played_games = players[current_player]["gespeelde_spellen"]
+        played_games.clear()
+        played_games.update(previous_played_games)
+        raise
 
 
 def _unique_json_object(pairs):

@@ -118,6 +118,8 @@ def play_blackjack(balance, on_round_end=None, player_name=None):
         return balance
 
     bet = ask_for_bet(balance)
+    if bet is None:
+        return balance
     balance -= bet
     print(f"Je inzet: € {bet:.2f}")
 

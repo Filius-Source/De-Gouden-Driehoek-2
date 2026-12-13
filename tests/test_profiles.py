@@ -389,6 +389,125 @@ class ProfileTests(unittest.TestCase):
                 self.assertEqual(profiles.current_player, "Nora De Vries")
                 self.assertEqual(profile, original_profile)
 
+    def test_new_account_save_failure_preserves_active_and_saved_accounts(self):
+        profiles.save_players()
+        saved_contents = profiles.PROFILES_FILE.read_bytes()
+        original_players = profiles.players.copy()
+        answers = ["14-11-2000", "N", "100", "robin123"]
+        with (
+            patch("builtins.input", side_effect=answers),
+            patch.object(Path, "replace", side_effect=OSError("bestand bezet")),
+        ):
+            with self.assertRaises(profiles.ProfileStorageError):
+                profiles.create_account(TOTAL_COST, name="Robin Smit")
+        self.assertEqual(profiles.players, original_players)
+        self.assertEqual(profiles.current_player, "Nora De Vries")
+        self.assertEqual(profiles.PROFILES_FILE.read_bytes(), saved_contents)
+        self.assertEqual(
+            list(profiles.PROFILES_FILE.parent.iterdir()),
+            [profiles.PROFILES_FILE],
+        )
+
+    def test_delete_save_failure_restores_accounts_and_current_player(self):
+        for first_name, last_name in [("Nora", "De Vries"), ("Milan", "Jansen")]:
+            with self.subTest(name=first_name):
+                original_players = profiles.players.copy()
+                answers = [first_name, last_name]
+                with (
+                    patch("builtins.input", side_effect=answers),
+                    patch.object(
+                        profiles, "save_players",
+                        side_effect=profiles.ProfileStorageError("bestand bezet"),
+                    ),
+                ):
+                    with self.assertRaises(profiles.ProfileStorageError):
+                        profiles.remove_account(TOTAL_COST)
+                self.assertEqual(profiles.players, original_players)
+                self.assertEqual(list(profiles.players), list(original_players))
+                self.assertEqual(profiles.current_player, "Nora De Vries")
+                self.assertEqual(profiles.get_current_balance(), Decimal("50.00"))
+
+    def test_failed_round_save_restores_balance_and_game_counts(self):
+        profiles.record_game_result("roulette", Decimal("45.00"))
+        saved_contents = profiles.PROFILES_FILE.read_bytes()
+        for game_name in ["roulette", "blackjack"]:
+            with self.subTest(game=game_name):
+                with patch.object(
+                    Path, "replace", side_effect=OSError("bestand bezet")
+                ):
+                    with self.assertRaises(profiles.ProfileStorageError):
+                        profiles.record_game_result(game_name, Decimal("40.00"))
+                self.assertEqual(profiles.get_current_balance(), Decimal("45.00"))
+                self.assertEqual(profiles.get_played_games(), {"roulette": 1})
+                self.assertEqual(
+                    profiles.PROFILES_FILE.read_bytes(), saved_contents
+                )
+                self.assertEqual(
+                    profiles.players["Milan Jansen"]["saldo"], Decimal("100.00")
+                )
+
+    def test_password_setup_save_failure_restores_previous_password_field(self):
+        for password_fields in [{}, {"wachtwoord": None}, {"wachtwoord": ""}]:
+            with self.subTest(fields=password_fields):
+                profile = profiles.players["Milan Jansen"]
+                profile.pop("wachtwoord", None)
+                profile.update(password_fields)
+                original_profile = profile.copy()
+                with (
+                    patch("builtins.input", side_effect=["20-08-1990", "nieuw123"]),
+                    patch.object(
+                        profiles, "save_players",
+                        side_effect=profiles.ProfileStorageError("bestand bezet"),
+                    ),
+                ):
+                    with self.assertRaises(profiles.ProfileStorageError):
+                        profiles.verify_password("Milan Jansen")
+                self.assertEqual(profile, original_profile)
+                self.assertEqual(profiles.current_player, "Nora De Vries")
+
+    def test_failed_login_save_preserves_previous_active_player(self):
+        with (
+            patch("builtins.input", side_effect=["Milan", "Jansen", "milan123"]),
+            patch.object(
+                profiles, "save_players",
+                side_effect=profiles.ProfileStorageError("bestand bezet"),
+            ),
+        ):
+            with self.assertRaises(profiles.ProfileStorageError):
+                profiles.initialize_player(TOTAL_COST)
+        self.assertEqual(profiles.current_player, "Nora De Vries")
+
+    def test_login_can_be_cancelled_after_wrong_password(self):
+        answers = ["Milan", "Jansen", "fout", "0"]
+        with (
+            patch("builtins.input", side_effect=answers),
+            patch.object(profiles, "save_players") as save_mock,
+        ):
+            self.assertFalse(profiles.initialize_player(TOTAL_COST))
+        save_mock.assert_not_called()
+        self.assertEqual(profiles.current_player, "Nora De Vries")
+        self.assertEqual(profiles.get_current_balance(), Decimal("50.00"))
+
+    def test_switch_password_check_can_be_cancelled(self):
+        with patch("builtins.input", side_effect=["Milan", "Jansen", "0"]):
+            self.assertFalse(profiles.switch_account())
+        self.assertEqual(profiles.current_player, "Nora De Vries")
+        self.assertNotIn("Onjuist wachtwoord", self.output.getvalue())
+
+    def test_missing_password_birthdate_check_can_be_cancelled(self):
+        profile = profiles.players["Milan Jansen"]
+        del profile["wachtwoord"]
+        with patch("builtins.input", side_effect=["Milan", "Jansen", "0"]):
+            self.assertFalse(profiles.switch_account())
+        self.assertEqual(profiles.current_player, "Nora De Vries")
+        self.assertNotIn("wachtwoord", profile)
+
+    def test_existing_zero_password_remains_valid(self):
+        profiles.players["Milan Jansen"]["wachtwoord"] = "0"
+        with patch("builtins.input", side_effect=["Milan", "Jansen", "0"]):
+            self.assertTrue(profiles.switch_account())
+        self.assertEqual(profiles.current_player, "Milan Jansen")
+
 
 if __name__ == "__main__":
     unittest.main()

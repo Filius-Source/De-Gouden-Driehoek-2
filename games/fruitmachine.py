@@ -60,6 +60,8 @@ def play_fruitmachine(
             continue
 
         stake = ask_for_bet(balance)
+        if stake is None:
+            return balance
         balance = balance - stake
 
         rol1, rol2, rol3 = determine_rolls(round_number)

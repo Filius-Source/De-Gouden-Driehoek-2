@@ -2,10 +2,13 @@ from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 
 
 def ask_for_bet(balance):
-    """Vraag een positieve inzet op centen binnen het saldo."""
+    """Vraag een inzet binnen het saldo; geef None bij annuleren terug."""
     while True:
-        bet_input = input("Hoeveel wil je inzetten? € ")
-        bet_input = bet_input.strip()
+        bet_input = input("Hoeveel wil je inzetten? (0 = terug) € ")
+        bet_input = bet_input.strip().lower()
+        if bet_input == "stop":
+            print("Inzet geannuleerd.")
+            return None
         bet_input = bet_input.replace(",", ".")
 
         try:
@@ -15,9 +18,13 @@ def ask_for_bet(balance):
             continue
 
         # NaN en Infinity zijn geen bruikbare geldbedragen.
-        if not stake.is_finite() or stake <= 0:
+        if not stake.is_finite() or stake < 0:
             print("Je inzet moet een geldig bedrag hoger dan 0 zijn.")
             continue
+
+        if stake == 0:
+            print("Inzet geannuleerd.")
+            return None
 
         if stake > balance:
             print("Je inzet mag niet hoger zijn dan je speelsaldo.")
@@ -33,6 +40,10 @@ def ask_for_bet(balance):
 
         if stake <= 0:
             print("Je inzet moet na afronding minstens € 0,01 zijn.")
+            continue
+
+        if stake > balance:
+            print("Je inzet mag na afronding niet hoger zijn dan je speelsaldo.")
             continue
 
         return stake

@@ -1,6 +1,6 @@
 """Verbind de casino menus met spellen en spelersprofielen."""
 
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from functools import partial
 
 import profiles
@@ -48,7 +48,10 @@ def play_games():
             print("Ongeldige keuze. Kies 0, 1, 2 of 3.")
             continue
         if balance <= 0:
-            print("Je speelsaldo is op. Kies een ander account om te spelen.")
+            print(
+                "Je speelsaldo is op. Ga terug naar het hoofdmenu om geld "
+                "in te leggen of van account te wisselen."
+            )
             continue
 
         salutation = profiles.get_current_salutation()
@@ -112,6 +115,7 @@ def balance_menu():
 
         print("\nCasino de Gouden Driehoek - saldo")
         print("-" * 40)
+        profiles.show_current_player()
         print(f"Huidig saldo: € {balance:.2f}")
         print("1. Geld inleggen")
         print("2. Geld laten uitbetalen")
@@ -187,7 +191,6 @@ def main():
 
         while True:
             balance = profiles.get_current_balance()
-            salutation = profiles.get_current_salutation()
 
             show_main_menu()
             print(f"Huidig saldo: € {balance:.2f}")
@@ -198,12 +201,11 @@ def main():
                     print("Je hebt onvoldoende saldo om te spelen.")
                     continue
 
-                balance = play_games(balance, salutation)
-                profiles.save_current_balance(balance)
+                play_games()
             elif choice == "2":
                 balance_menu()
             elif choice == "3":
-                profiles.show_account()
+                show_account_menu()
             elif choice == "0":
                 print(f"Eindsaldo: € {balance:.2f}")
                 break
@@ -214,8 +216,4 @@ def main():
 
 
 if __name__ == "__main__":
-    try:
-        main()
-
-    except profiles.ProfileStorageError as error:
-        print(f"De profielgegevens konden niet worden verwerkt: {error}")
+    main()

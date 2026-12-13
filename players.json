@@ -30,5 +30,13 @@
         "saldo": "300.00",
         "gespeelde_spellen": {},
         "wachtwoord": "rlh"
+    },
+    "Nienke Van Der Knaap": {
+        "naam": "Nienke Van Der Knaap",
+        "geboortedatum": "01-02-1986",
+        "gender": "N",
+        "saldo": "4990.50",
+        "gespeelde_spellen": {},
+        "wachtwoord": "rudolf"
     }
 }

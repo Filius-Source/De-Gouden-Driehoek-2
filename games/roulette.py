@@ -58,10 +58,6 @@ def play_roulette(
             print("Je speelsaldo is op.")
             break
 
-        # Behoud de berekening van het roulettespel van vorige week.
-        spin = (round_number * 7) % 37
-        round_number = round_number + 1
-
         print("\nCasino de Gouden Driehoek - roulette")
         print("-" * 40)
         if player_name is not None:
@@ -78,8 +74,13 @@ def play_roulette(
             continue
 
         stake = ask_for_bet(balance)
+        if stake is None:
+            break
         balance = balance - stake
 
+        # Alleen een gespeelde ronde telt mee voor de bestaande berekening.
+        spin = (round_number * 7) % 37
+        round_number = round_number + 1
         color, odd_even = determine_result(spin)
         print(f"Het balletje landt op {spin}: {color}, {odd_even}.")
 
