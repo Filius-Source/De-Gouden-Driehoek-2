@@ -35,8 +35,10 @@
         "naam": "Nienke Van Der Knaap",
         "geboortedatum": "01-02-1986",
         "gender": "N",
-        "saldo": "4990.50",
-        "gespeelde_spellen": {},
+        "saldo": "4940.50",
+        "gespeelde_spellen": {
+            "blackjack": 1
+        },
         "wachtwoord": "rudolf"
     }
 }
