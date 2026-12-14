@@ -1,0 +1,44 @@
+{
+    "Nora De Vries": {
+        "naam": "Nora De Vries",
+        "geboortedatum": "14-05-1994",
+        "gender": "V",
+        "saldo": "50.00",
+        "gespeelde_spellen": {},
+        "wachtwoord": "nora123"
+    },
+    "Milan Jansen": {
+        "naam": "Milan Jansen",
+        "geboortedatum": "20-08-1990",
+        "gender": "M",
+        "saldo": "100.00",
+        "gespeelde_spellen": {},
+        "wachtwoord": "milan123"
+    },
+    "Sofie Bakker": {
+        "naam": "Sofie Bakker",
+        "geboortedatum": "03-11-1996",
+        "gender": "V",
+        "saldo": "75.00",
+        "gespeelde_spellen": {},
+        "wachtwoord": "sofie123"
+    },
+    "Rudolf Horlings": {
+        "naam": "Rudolf Horlings",
+        "geboortedatum": "11-11-1999",
+        "gender": "N",
+        "saldo": "300.00",
+        "gespeelde_spellen": {},
+        "wachtwoord": "rlh"
+    },
+    "Nienke Van Der Knaap": {
+        "naam": "Nienke Van Der Knaap",
+        "geboortedatum": "01-02-1986",
+        "gender": "N",
+        "saldo": "4940.50",
+        "gespeelde_spellen": {
+            "blackjack": 1
+        },
+        "wachtwoord": "rudolf"
+    }
+}

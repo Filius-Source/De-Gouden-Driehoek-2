@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="ALL" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="2820a29b-b253-4cb1-b557-44201f378655" name="Changes" comment="blackjack.py toegevoegd week 4">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/games/blackjack.py" beforeDir="false" afterPath="$PROJECT_DIR$/games/blackjack.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/games/fruitmachine.py" beforeDir="false" afterPath="$PROJECT_DIR$/games/fruitmachine.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/games/inzet.py" beforeDir="false" afterPath="$PROJECT_DIR$/games/inzet.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/games/roulette.py" beforeDir="false" afterPath="$PROJECT_DIR$/games/roulette.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_blackjack.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_blackjack.py" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="week4" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;Filius-Source&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;git@github.com:Filius-Source/De-Gouden-Driehoek-2.git&quot;,
+    &quot;accountId&quot;: &quot;b720e91e-2a1e-4664-bdf8-9dd4c78c3d44&quot;
+  }
+}</component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.000000054989822" />
+      <entry key="S10" value="1.0014423826116838" />
+      <entry key="S30" value="2.5972095735338234" />
+      <entry key="S60" value="10.683052147867464" />
+      <entry key="M2" value="26.513054383440032" />
+      <entry key="M5" value="54.256957632754116" />
+      <entry key="M10" value="73.66563346133869" />
+      <entry key="M15" value="82.42600330217337" />
+      <entry key="M30" value="92.75559268147481" />
+      <entry key="H1" value="98.61394558155287" />
+      <entry key="H2" value="101.9387858586863" />
+      <entry key="H4" value="113.59903897059915" />
+      <entry key="D1" value="608.3013214185677" />
+      <entry key="W1" value="2069.9524397880477" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="2.823254574467747E-178" />
+      <entry key="M5" value="9.556525350700259E-72" />
+      <entry key="M10" value="3.0913630247352466E-36" />
+      <entry key="M15" value="2.1221040395290577E-24" />
+      <entry key="M30" value="1.4567443288130732E-12" />
+      <entry key="H1" value="1.2069566391602779E-6" />
+      <entry key="H2" value="0.001098615863291703" />
+      <entry key="H4" value="0.03316816407058913" />
+      <entry key="D1" value="1.6613460749797762" />
+      <entry key="W1" value="8.203025275370193" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.757858283255199" />
+      <entry key="MS500" value="0.9460576467255959" />
+      <entry key="S2" value="0.9862327044933592" />
+      <entry key="S5" value="0.994470223631628" />
+      <entry key="S10" value="0.9986732098428104" />
+      <entry key="S30" value="2.596117804767647" />
+      <entry key="S60" value="10.682065654224452" />
+      <entry key="M2" value="26.512111100747195" />
+      <entry key="M5" value="54.25624191664274" />
+      <entry key="M10" value="73.66515181055274" />
+      <entry key="M15" value="82.42564438090892" />
+      <entry key="M30" value="92.75539075715479" />
+      <entry key="H1" value="98.61383942276888" />
+      <entry key="H2" value="101.93982885903637" />
+      <entry key="H4" value="113.6321742564436" />
+      <entry key="D1" value="609.9625075970491" />
+      <entry key="W1" value="2078.1553327708234" />
+    </decayedShown>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 6,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3M3xoxL4K9o1QUO5kUrKCef4YUz" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.Casino 1.executor": "Run",
+    "Python.Horlings - Week 1 - Casino de Gouden Driehoek (2).executor": "Run",
+    "Python.Horlings - Week 1 - Casino de Gouden Driehoek.executor": "Run",
+    "Python.Test.executor": "Run",
+    "Python.main.executor": "Run",
+    "Python.roulette.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "ignore.virus.scanning.warn.message": "true",
+    "last_opened_file_path": "C:/Users/rlhor/PycharmProjects/PythonProject1",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "settings.editor.selected.configurable": "vcs.Git"
+  }
+}]]></component>
+  <component name="PyConsoleOptionsProvider">
+    <option name="myPythonConsoleState">
+      <console-settings module-name="PythonProject1" is-module-sdk="true">
+        <option name="myUseModuleSdk" value="true" />
+        <option name="myModuleName" value="PythonProject1" />
+      </console-settings>
+    </option>
+  </component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\rlhor\PycharmProjects\PythonProject1" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Python.main">
+    <configuration name="Horlings - Week 1 - Casino de Gouden Driehoek (2)" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="PythonProject1" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="SDK_NAME" value="~\PycharmProjects\PythonProject1\.venv" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="false" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/main.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="true" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="main" type="PythonConfigurationType" factoryName="Python" nameIsGenerated="true">
+      <module name="PythonProject1" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="SDK_NAME" value="~\PycharmProjects\PythonProject1\.venv" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="false" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/main.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="true" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="roulette" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="PythonProject1" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="SDK_NAME" value="~\PycharmProjects\PythonProject1\.venv" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="false" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/games/" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <list>
+      <item itemvalue="Python.Horlings - Week 1 - Casino de Gouden Driehoek" />
+      <item itemvalue="Python.main" />
+      <item itemvalue="Python.roulette" />
+      <item itemvalue="Python.Horlings - Week 1 - Casino de Gouden Driehoek (2)" />
+    </list>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Python.Horlings - Week 1 - Casino de Gouden Driehoek (2)" />
+        <item itemvalue="Python.roulette" />
+        <item itemvalue="Python.roulette" />
+        <item itemvalue="Python.Horlings - Week 1 - Casino de Gouden Driehoek (2)" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-9f26556bf277-JavaScript-PY-263.8311.194" />
+        <option value="bundled-python-sdk-bd0420dd69d0-f23a76ab2c22-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-263.8311.194" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="2820a29b-b253-4cb1-b557-44201f378655" name="Changes" comment="" />
+      <created>1794593230660</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1794593230660</updated>
+      <workItem from="1794593231685" duration="14075000" />
+      <workItem from="1794842258146" duration="11906000" />
+      <workItem from="1794933601497" duration="54000" />
+      <workItem from="1794933707481" duration="5370000" />
+      <workItem from="1795182192974" duration="12658000" />
+      <workItem from="1795891312966" duration="1441000" />
+      <workItem from="1795892777228" duration="5079000" />
+      <workItem from="1795898127926" duration="461000" />
+      <workItem from="1797056844171" duration="5295000" />
+      <workItem from="1797062208215" duration="6577000" />
+    </task>
+    <task id="LOCAL-00001" summary="Initiele Commit">
+      <option name="closed" value="true" />
+      <created>1794934659616</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1794934659616</updated>
+    </task>
+    <task id="LOCAL-00002" summary="verwijderen pickletools">
+      <option name="closed" value="true" />
+      <created>1794936002580</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1794936002580</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Toevoegen Comments">
+      <option name="closed" value="true" />
+      <created>1794951087504</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1794951087504</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Minder nesting gebruiken en aanpassing comments">
+      <option name="closed" value="true" />
+      <created>1795182873408</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1795182873408</updated>
+    </task>
+    <task id="LOCAL-00005" summary="Toevoeging van roulette.py inclusief spelregels">
+      <option name="closed" value="true" />
+      <created>1795188500393</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1795188500393</updated>
+    </task>
+    <task id="LOCAL-00006" summary="Toevoeging van roulette.py inclusief spelregels">
+      <option name="closed" value="true" />
+      <created>1795893180499</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1795893180499</updated>
+    </task>
+    <task id="LOCAL-00007" summary="Toevoeging van roulette.py inclusief spelregels">
+      <option name="closed" value="true" />
+      <created>1795894601482</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1795894601482</updated>
+    </task>
+    <task id="LOCAL-00008" summary="Toevoeging van roulette.py inclusief spelregels">
+      <option name="closed" value="true" />
+      <created>1795894703318</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1795894703318</updated>
+    </task>
+    <task id="LOCAL-00009" summary="Toevoeging van roulette.py inclusief spelregels">
+      <option name="closed" value="true" />
+      <created>1795894970338</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1795894970338</updated>
+    </task>
+    <task id="LOCAL-00010" summary="Toevoeging van roulette.py inclusief spelregels">
+      <option name="closed" value="true" />
+      <created>1795895167918</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1795895167918</updated>
+    </task>
+    <task id="LOCAL-00011" summary="blackjack.py toegevoegd week 4">
+      <option name="closed" value="true" />
+      <created>1796498385246</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1796498385246</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="origin/main" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Initiele Commit" />
+    <MESSAGE value="verwijderen pickletools" />
+    <MESSAGE value="Toevoegen Comments" />
+    <MESSAGE value="Minder nesting gebruiken en aanpassing comments" />
+    <MESSAGE value="Toevoeging van roulette.py inclusief spelregels" />
+    <MESSAGE value="blackjack.py toegevoegd week 4" />
+    <option name="LAST_COMMIT_MESSAGE" value="blackjack.py toegevoegd week 4" />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/PythonProject1$Casino_1.coverage" NAME="Casino 1 Coverage Results" MODIFIED="1794593839412" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/PythonProject1$Test.coverage" NAME="Test Coverage Results" MODIFIED="1794648668632" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$APPLICATION_CONFIG_DIR$/extensions" />
+    <SUITE FILE_PATH="coverage/PythonProject1$Horlings___Week_1___Casino_de_Gouden_Driehoek.coverage" NAME="Horlings - Week 1 - Casino de Gouden Driehoek Coverage Results" MODIFIED="1794649497129" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/Horlings___Week_1___Casino_de_Gouden_Driehoek_py$Horlings___Week_1___Casino_de_Gouden_Driehoek.coverage" NAME="Horlings - Week 1 - Casino de Gouden Driehoek Coverage Results" MODIFIED="1795892642949" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/PythonProject1$Horlings___Week_1___Casino_de_Gouden_Driehoek__2_.coverage" NAME="Horlings - Week 1 - Casino de Gouden Driehoek (2) Coverage Results" MODIFIED="1794853738117" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/Horlings___Week_1___Casino_de_Gouden_Driehoek_py$Horlings___Week_1___Casino_de_Gouden_Driehoek__2_.coverage" NAME="Horlings - Week 1 - Casino de Gouden Driehoek (2) Coverage Results" MODIFIED="1795186639187" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/main_py$Horlings___Week_1___Casino_de_Gouden_Driehoek.coverage" NAME="Horlings - Week 1 - Casino de Gouden Driehoek Coverage Results" MODIFIED="1795894514748" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/Horlings___Week_1___Casino_de_Gouden_Driehoek_py$roulette.coverage" NAME="roulette Coverage Results" MODIFIED="1795892334709" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/PythonProject1$main.coverage" NAME="main Coverage Results" MODIFIED="1796664886150" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/main_py$main.coverage" NAME="main Coverage Results" MODIFIED="1797143397865" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+  </component>
+</project>
